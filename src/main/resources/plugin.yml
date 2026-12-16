@@ -1,0 +1,21 @@
+name: AntiHack
+version: 1.0.0
+main: me.antihack.AntiHack
+api-version: '1.20'
+description: Detects Speed, Fly, Reach and AutoClicker and bans cheaters automatically.
+commands:
+  antihack:
+    description: AntiHack admin command
+    usage: /antihack <reload|vl [player]>
+    permission: antihack.admin
+    aliases: [ah]
+permissions:
+  antihack.admin:
+    description: Use /antihack
+    default: op
+  antihack.alerts:
+    description: Receive cheat alerts in chat
+    default: op
+  antihack.bypass:
+    description: Not checked by the anti-cheat
+    default: op
