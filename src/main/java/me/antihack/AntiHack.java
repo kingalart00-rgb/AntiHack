@@ -249,7 +249,7 @@ public final class AntiHack extends JavaPlugin implements Listener {
         // صعود متواصل
         if (dy > 0.01) {
             d.rise += dy;
-            if (d.rise > maxRise && !p.hasPotionEffect(PotionEffectType.JUMP_BOOST)) {
+            if (d.rise > maxRise && !hasJumpBoost(p)) {
                 flag(p, d, flyPts, "Fly",
                         String.format(Locale.ROOT, "rise %.1f blocks", d.rise));
                 d.rise = 0;
@@ -257,6 +257,18 @@ public final class AntiHack extends JavaPlugin implements Listener {
         } else if (dy < -0.01) {
             d.rise = 0;
         }
+    }
+
+    private static final PotionEffectType JUMP_EFFECT = resolveJump();
+
+    private static PotionEffectType resolveJump() {
+        PotionEffectType t = PotionEffectType.getByName("JUMP_BOOST");
+        if (t == null) t = PotionEffectType.getByName("JUMP");
+        return t;
+    }
+
+    private boolean hasJumpBoost(Player p) {
+        return JUMP_EFFECT != null && p.hasPotionEffect(JUMP_EFFECT);
     }
 
     /** البلوك اللي اللاعب واقف عليه (أو null لو في الهوا). */
